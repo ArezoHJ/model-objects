@@ -1,0 +1,54 @@
+@startuml
+class Hiss {
+  - vaning: int
+  - antalVaningar: int
+  - dorrOpp: boolean
+  + Hiss(antalVaningar: int)
+  + oppnaDorr(): void
+  + stangDorr(): void
+  + akTillVaning(malVaning: int): void
+}
+
+class Kort {
+  - farg: Farg
+  - valor: Valor
+  + Kort(farg: Farg, valor: Valor)
+  + getFarg(): Farg
+  + getValor(): Valor
+}
+
+enum Farg {
+  HJARTER
+  RUTER
+  KLOVER
+  SPADER
+}
+
+enum Valor {
+  ESS
+  TVA
+  TRE
+  FYRA
+  FEM
+  SEX
+  SJU
+  ATTA
+  NIO
+  TIO
+  KNEKT
+  DAM
+  KUNG
+}
+
+class Produkt {
+  - namn: String
+  - pris: double
+  - lagerAntal: int
+  + Produkt(namn: String, pris: double, lagerAntal: int)
+  + salj(antal: int): void
+  + fyllPaLager(antal: int): void
+}
+
+Kort --> Farg
+Kort --> Valor
+@enduml
